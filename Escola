@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escola Secundária de Boane</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f7fb;
+    color:#222;
+}
+
+/* TOPO */
+
+header{
+    background:#003366;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.2);
+}
+
+.topo{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 30px;
+    flex-wrap:wrap;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo img{
+    width:75px;
+    height:75px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid white;
+}
+
+.logo h1{
+    font-size:30px;
+}
+
+/* MENU */
+
+nav{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    background:#0055aa;
+    padding:12px 20px;
+    border-radius:8px;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+nav a:hover{
+    background:#0080ff;
+    transform:translateY(-3px);
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    width:100%;
+    height:500px;
+    overflow:hidden;
+}
+
+.slides{
+    display:flex;
+    width:500%;
+    height:100%;
+    animation:slide 20s infinite;
+}
+
+.slides img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.overlay h2{
+    font-size:50px;
+    margin-bottom:20px;
+}
+
+.overlay p{
+    font-size:20px;
+    max-width:800px;
+    margin-bottom:30px;
+}
+
+.overlay a{
+    text-decoration:none;
+    background:#0080ff;
+    color:white;
+    padding:15px 35px;
+    border-radius:10px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.overlay a:hover{
+    background:#00a2ff;
+    transform:scale(1.05);
+}
+
+@keyframes slide{
+
+    0%{margin-left:0;}
+    20%{margin-left:0;}
+
+    25%{margin-left:-100%;}
+    45%{margin-left:-100%;}
+
+    50%{margin-left:-200%;}
+    70%{margin-left:-200%;}
+
+    75%{margin-left:-300%;}
+    95%{margin-left:-300%;}
+
+    100%{margin-left:-400%;}
+}
+
+/* SEÇÕES */
+
+section{
+    padding:60px 30px;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.titulo h2{
+    color:#003366;
+    font-size:40px;
+}
+
+/* CARDS */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:#003366;
+    margin-bottom:15px;
+}
+
+.card p{
+    line-height:1.7;
+}
+
+/* BOTÕES */
+
+.botao{
+    display:inline-block;
+    margin-top:20px;
+    background:#0055aa;
+    color:white;
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.botao:hover{
+    background:#0080ff;
+}
+
+/* ÁREA ESTUDANTE */
+
+.interacoes{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.caixa{
+    background:#0055aa;
+    color:white;
+    padding:30px;
+    text-align:center;
+    border-radius:15px;
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.caixa:hover{
+    background:#0080ff;
+    transform:translateY(-5px);
+}
+
+.caixa i{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+/* GALERIA */
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.galeria img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.03);
+}
+
+/* FORMULÁRIO */
+
+form{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+input, textarea{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+textarea{
+    resize:none;
+    height:150px;
+}
+
+/* RODAPÉ */
+
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer p{
+    margin:10px 0;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    .overlay h2{
+        font-size:35px;
+    }
+
+    .overlay p{
+        font-size:17px;
+    }
+
+    .logo h1{
+        font-size:22px;
+    }
+
+    nav{
+        justify-content:center;
+        margin-top:20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOPO -->
+
+<header>
+
+<div class="topo">
+
+<div class="logo">
+
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1200&auto=format&fit=crop">
+
+<h1>Escola Secundária de Boane</h1>
+
+</div>
+
+<nav>
+
+<a href="#home">Home</a>
+<a href="#sobre">Sobre</a>
+<a href="#ensino">Ensino</a>
+<a href="#alunos">Alunos</a>
+<a href="#galeria">Galeria</a>
+<a href="#contacto">Contacto</a>
+
+</nav>
+
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="slides">
+
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1497486751825-1233686d5d80?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+<div class="overlay">
+
+<h2>Bem-vindo à Escola Secundária de Boane</h2>
+
+<p>
+Educação de qualidade, inovação e excelência académica para preparar os estudantes para o futuro.
+</p>
+
+<a href="#sobre">Explorar Escola</a>
+
+</div>
+
+</section>
+
+<!-- SOBRE -->
+
+<section id="sobre">
+
+<div class="titulo">
+<h2>Sobre Nós</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>História</h3>
+
+<p>
+A Escola Secundária de Boane dedica-se à formação académica e moral dos estudantes,
+promovendo disciplina, responsabilidade e conhecimento.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Missão</h3>
+
+<p>
+Garantir ensino de qualidade, formando cidadãos preparados para os desafios do futuro.
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Visão</h3>
+
+<p>
+Ser uma referência nacional em educação, inovação e desenvolvimento estudantil.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ENSINO -->
+
+<section id="ensino">
+
+<div class="titulo">
+<h2>Ensino</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Disciplinas</h3>
+
+<p>
+• Matemática<br>
+• Português<br>
+• Física<br>
+• Química<br>
+• Biologia<br>
+• Geografia<br>
+• História
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Horários</h3>
+
+<p>
+Manhã: 07:00 - 12:30<br><br>
+Tarde: 13:00 - 17:30
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Biblioteca</h3>
+
+<p>
+A escola possui biblioteca moderna com livros atualizados para todas as disciplinas.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ÁREA ESTUDANTE -->
+
+<section>
+
+<div class="titulo">
+<h2>Área do Estudante</h2>
+</div>
+
+<div class="interacoes">
+
+<div class="caixa" onclick="mensagem('As provas começam na próxima segunda-feira.')">
+
+<i class="fa-solid fa-file"></i>
+
+<h3>Provas</h3>
+
+</div>
+
+<div class="caixa" onclick="mensagem('Calendário escolar atualizado com sucesso.')">
+
+<i class="fa-solid fa-calendar"></i>
+
+<h3>Calendário</h3>
+
+</div>
+
+<div class="caixa" onclick="mensagem('Nenhum aviso importante neste momento.')">
+
+<i class="fa-solid fa-bell"></i>
+
+<h3>Avisos</h3>
+
+</div>
+
+<div class="caixa" onclick="mensagem('Área de denúncias aberta.')">
+
+<i class="fa-solid fa-circle-exclamation"></i>
+
+<h3>Denúncias</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MELHORES ALUNOS -->
+
+<section id="alunos">
+
+<div class="titulo">
+<h2>Melhores Alunos</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Top Estudantes 2026</h3>
+
+<p>
+1. Maria João — Média 18<br><br>
+2. Carlos Alberto — Média 17<br><br>
+3. Ana Bela — Média 17
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Melhores Professores</h3>
+
+<p>
+• Professor Mateus<br><br>
+• Professora Elisa<br><br>
+• Professor Samuel
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>Atividades</h3>
+
+<p>
+Feira cultural, desporto, concursos académicos e eventos estudantis.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GALERIA -->
+
+<section id="galeria">
+
+<div class="titulo">
+<h2>Galeria Escolar</h2>
+</div>
+
+<div class="galeria">
+
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop">
+
+</div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto">
+
+<div class="titulo">
+<h2>Contacto</h2>
+</div>
+
+<form onsubmit="enviarFormulario(event)">
+
+<input type="text" placeholder="Digite o seu nome" required>
+
+<input type="email" placeholder="Digite o seu email" required>
+
+<textarea placeholder="Digite a sua mensagem"></textarea>
+
+<button class="botao" type="submit">
+Enviar Mensagem
+</button>
+
+</form>
+
+</section>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+<p>© 2026 Escola Secundária de Boane</p>
+
+<p>Telefone: +258 856993157</p>
+
+<p>Email: escolaboane@gmail.com</p>
+
+<p>Boane - Maputo - Moçambique</p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function mensagem(texto){
+    alert(texto);
+}
+
+function enviarFormulario(event){
+
+    event.preventDefault();
+
+    alert("Mensagem enviada com sucesso!");
+
+}
+
+</script>
+
+</body>
+</html>
